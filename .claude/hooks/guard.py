@@ -2,7 +2,7 @@
 """PreToolUse guard cho Write/Edit.
 
 - File khớp rules/protected-paths.txt: chặn.
-- File khung (rules/, .claude/, PROJECT.md, requests/): hỏi người dùng.
+- File khung (rules/, .claude/, PROJECT.md, tasks/*/request.md): hỏi người dùng.
 - Còn lại: cho qua.
 """
 import fnmatch
@@ -10,7 +10,7 @@ import json
 import os
 import sys
 
-FRAMEWORK = ("rules/*", ".claude/*", "PROJECT.md", "requests/*")
+FRAMEWORK = ("rules/*", ".claude/*", "PROJECT.md", "tasks/*/request.md")
 
 
 def main():

@@ -1,0 +1,45 @@
+
+> todo-app@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+⚠ Warning: Next.js ignored package-lock.json in /home/vylt/Documents/ROOTFILE/TodoApp because it is outside the current Git repository (/home/vylt/Documents/ROOTFILE/TodoApp/todo-app).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 19ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 263ms
+  Running TypeScript ...
+  Finished TypeScript in 963ms ...
+  Collecting page data using 13 workers ...
+  Generating static pages using 13 workers (0/12) ...
+  Generating static pages using 13 workers (3/12) 
+  Generating static pages using 13 workers (6/12) 
+  Generating static pages using 13 workers (9/12) 
+✓ Generating static pages using 13 workers (12/12) in 474ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ◐ /
+├ ○ /_not-found
+├ ƒ /api/google-calendar/callback
+├ ƒ /api/google-calendar/connect
+├ ƒ /api/note-attachments
+├ ƒ /auth/confirm
+├ ◐ /forgot-password
+├ ◐ /login
+├ ◐ /register
+└ ◐ /reset-password
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+exit=0

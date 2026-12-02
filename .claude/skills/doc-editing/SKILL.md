@@ -9,7 +9,7 @@ user-invocable: false
 ## Trình tự
 
 1. **Xác định nguồn sự thật.** Tài liệu phải khớp với code và yêu cầu. Đọc code liên quan (và bản bàn giao của `coder` nếu có) trước khi viết. Không mô tả hành vi mà bạn chưa đối chiếu được.
-2. **Tìm mọi chỗ bị ảnh hưởng** trong thư mục tài liệu ghi ở `PROJECT.md`: cùng một thông tin có thể nằm ở README, hướng dẫn, changelog, mô tả API.
+2. **Tìm mọi chỗ bị ảnh hưởng** trong thư mục tài liệu ghi ở `PROJECT.md` và trong `docs/srs/`: cùng một thông tin có thể nằm ở README, SRS, hướng dẫn, changelog, mô tả API. Sửa SRS thì thêm một dòng vào mục Change Log của file đó.
 3. **Sửa** theo định dạng, giọng văn và ngôn ngữ sẵn có của tài liệu. Chỉ sửa file trong phạm vi được giao.
 4. **Kiểm tra** ví dụ lệnh và đoạn code trong tài liệu: tên hàm, tham số, đường dẫn phải có thật trong repo. Liên kết nội bộ phải trỏ tới file tồn tại.
 5. **Viết bản bàn giao.**
@@ -38,7 +38,7 @@ user-invocable: false
 
 ## Mẫu bàn giao
 
-Ghi vào `work/<mã-task>/handoff-doc-editor-r<vòng>.md`:
+Ghi vào `tasks/<mã-task>/work/handoff-doc-editor-r<vòng>.md`:
 
 ```markdown
 # Bàn giao doc-editor — <mã task> — vòng <n>

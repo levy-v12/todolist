@@ -9,11 +9,11 @@ user-invocable: false
 ## Trình tự
 
 1. Lấy lệnh từ `PROJECT.md`. Lệnh ghi `không có` thì bỏ qua và ghi rõ là bỏ qua. Không tự nghĩ ra lệnh thay thế.
-2. Tạo `work/<mã-task>/logs/`.
+2. Tạo `tasks/<mã-task>/work/logs/`.
 3. Chạy lần lượt trong thư mục repo đích: cài đặt (nếu cần), build, test, lint, kiểm tra tài liệu. Mỗi lệnh lưu toàn bộ đầu ra và mã thoát:
 
    ```bash
-   <lệnh> > <đường-dẫn-tuyệt-đối>/work/<mã-task>/logs/r<vòng>-<tên>.log 2>&1; echo "exit=$?" >> <...>.log
+   <lệnh> > <đường-dẫn-tuyệt-đối>/tasks/<mã-task>/work/logs/r<vòng>-<tên>.log 2>&1; echo "exit=$?" >> <...>.log
    ```
 
 4. Chạy hết các lệnh kể cả khi một lệnh fail, để một vòng thu được mọi lỗi.
@@ -37,7 +37,7 @@ Test chập chờn: chạy lại tối đa 2 lần. Nếu lúc pass lúc fail th
 
 ## Mẫu kết quả
 
-Ghi vào `work/<mã-task>/test-r<vòng>.md`:
+Ghi vào `tasks/<mã-task>/work/test-r<vòng>.md`:
 
 ```markdown
 # Cổng máy — <mã task> — vòng <n>

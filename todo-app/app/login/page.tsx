@@ -16,6 +16,11 @@ export default function LoginPage() {
         passwordAutoComplete="current-password"
       >
         <p className="text-center text-sm text-zinc-700">
+          <Link href="/forgot-password" className={authLinkClass}>
+            Quên mật khẩu?
+          </Link>
+        </p>
+        <p className="text-center text-sm text-zinc-700">
           Chưa có tài khoản?{" "}
           <Link href="/register" className={authLinkClass}>
             Đăng ký

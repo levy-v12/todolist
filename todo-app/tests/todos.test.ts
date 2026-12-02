@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateTitle } from "@/lib/todos";
+import { validateDueAt, validateTitle } from "@/lib/todos";
 
 describe("validateTitle", () => {
   it("từ chối chuỗi rỗng", () => {
@@ -34,5 +34,25 @@ describe("validateTitle", () => {
   it("tính độ dài sau khi bỏ khoảng trắng hai đầu", () => {
     const title = "a".repeat(200);
     expect(validateTitle(`  ${title}  `)).toEqual({ ok: true, title });
+  });
+});
+
+describe("validateDueAt", () => {
+  it("cho phép rỗng hoặc null thành null", () => {
+    expect(validateDueAt("")).toEqual({ ok: true, dueAt: null });
+    expect(validateDueAt("   ")).toEqual({ ok: true, dueAt: null });
+    expect(validateDueAt(null)).toEqual({ ok: true, dueAt: null });
+  });
+
+  it("chuẩn hoá chuỗi ngày giờ hợp lệ sang ISO", () => {
+    const result = validateDueAt("2026-11-25T14:30:00.000Z");
+    expect(result).toEqual({
+      ok: true,
+      dueAt: "2026-11-25T14:30:00.000Z",
+    });
+  });
+
+  it("từ chối chuỗi ngày giờ không hợp lệ", () => {
+    expect(validateDueAt("khong-phai-ngay")).toMatchObject({ ok: false });
   });
 });

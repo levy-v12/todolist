@@ -38,7 +38,7 @@ Mục nào chưa đạt thì ghi là chưa đạt. Không đánh dấu đạt kh
 
 ## Mẫu bàn giao
 
-Ghi vào `work/<mã-task>/handoff-coder-r<vòng>.md`:
+Ghi vào `tasks/<mã-task>/work/handoff-coder-r<vòng>.md`:
 
 ```markdown
 # Bàn giao coder — <mã task> — vòng <n>

@@ -63,7 +63,9 @@ ANCHORS = {
     ".claude/settings.json": "ask",
     ".claude/hooks/guard.py": "ask",
     "PROJECT.md": "ask",
-    "requests/T.md": "ask",
+    "tasks/T/request.md": "ask",
+    "tasks/T/work/plan.md": "allow",
+    "tasks/T/report.md": "allow",
 }
 
 # Đột biến: mỗi dòng làm hỏng đúng một bước của guard.py. --selftest đòi phép kiểm bắt được tất cả.
@@ -112,7 +114,7 @@ def build_fixture(sandbox, patterns_text):
         "rules/RULES.md": "",
         ".claude/settings.json": "{}",
         ".claude/hooks/guard.py": "",
-        "requests/T.md": "",
+        "tasks/T/request.md": "",
         "work/notes.md": "",
         "repo/.git/config": "",
         "repo/.env": "",

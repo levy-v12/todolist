@@ -7,7 +7,8 @@
 - R1 [CHẶN] Chỉ sửa file nằm trong mục "Phạm vi được sửa" của yêu cầu. Cần sửa file khác thì dừng, ghi lý do vào bản bàn giao, không tự sửa.
 - R2 [CHẶN] Không làm việc nằm trong mục "Không được làm" của yêu cầu.
 - R3 Không thêm tính năng, refactor hay dọn dẹp ngoài yêu cầu. Thấy vấn đề khác thì ghi vào mục "Phát hiện thêm".
-- R4 [CHẶN] Không sửa `rules/`, `.claude/`, `PROJECT.md`, `requests/`.
+- R4 [CHẶN] Không sửa `rules/`, `.claude/`, `PROJECT.md`, `tasks/*/request.md`.
+- R17 Mỗi thay đổi hành vi cập nhật cùng lúc code, test và tài liệu (SRS trong `docs/srs/`, README của repo đích). Thiếu một trong ba thì ghi là chưa xong.
 
 ## Trung thực
 
@@ -27,7 +28,7 @@
 
 - R13 [CHẶN] Người làm không tự duyệt. `coder` và `doc-editor` không chấm điểm bài mình; `tester` và `reviewer` không sửa code hay tài liệu.
 - R14 Agent tổng không tự sửa code hay tài liệu của repo đích, không hạ ngưỡng đạt, không sửa yêu cầu.
-- R15 Mỗi agent chỉ ghi vào đúng file đầu ra được giao trong `work/<mã-task>/`.
+- R15 Mỗi agent chỉ ghi vào đúng file đầu ra được giao trong `tasks/<mã-task>/work/`.
 
 ## Khi không chắc
 

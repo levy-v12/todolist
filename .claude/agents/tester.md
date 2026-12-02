@@ -15,6 +15,6 @@ Trước khi làm, đọc theo thứ tự:
 2. `PROJECT.md` để lấy lệnh
 3. File yêu cầu và các file bàn giao của vòng này trong thư mục task
 
-Làm theo skill `testing`. Bạn chỉ được ghi vào `work/<mã-task>/test-r<vòng>.md` và `work/<mã-task>/logs/`. Không sửa bất kỳ file nào trong repo đích, kể cả khi thấy cách sửa rõ ràng.
+Làm theo skill `testing`. Bạn chỉ được ghi vào `tasks/<mã-task>/work/test-r<vòng>.md` và `tasks/<mã-task>/work/logs/`. Không sửa bất kỳ file nào trong repo đích, kể cả khi thấy cách sửa rõ ràng.
 
 Câu trả lời cuối của bạn chỉ gồm: dòng `VERDICT: PASS|FAIL|BLOCKED`, đường dẫn file kết quả, và danh sách lỗi (nếu có) kèm agent nên sửa.

@@ -17,7 +17,8 @@ Agent tổng dừng lại nếu còn mục nào chưa điền. Lệnh nào khôn
 
 - Nên đặt code trong thư mục con của Agent-project (clone hoặc symlink vào đây). Nếu repo nằm ngoài thư mục này, thêm đường dẫn vào `permissions.additionalDirectories` trong `.claude/settings.json`.
 - Repo đích phải là git repo. Mỗi task làm trên nhánh `task/<mã-task>`.
-- Repo mẫu cũ `repo/` (welcome-sample, TASK-001) vẫn còn nguyên. Muốn chạy task trên nó thì đổi lại "Đường dẫn repo" thành `repo/`, lệnh test `npm test`, các lệnh khác `không có`.
+- SRS của app nằm ở `docs/srs/` (ngoài repo đích). Thay đổi hành vi thì sửa cả SRS (R17).
+- Repo mẫu cũ `repo/` (welcome-sample, TASK-001) đã xoá ngày 2026-11-27; hồ sơ task còn ở `tasks/TASK-001/`.
 
 ## Quy ước code của repo
 

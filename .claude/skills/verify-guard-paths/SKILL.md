@@ -20,7 +20,7 @@ Chạy khi thay đổi đụng một trong các file sau. Không đụng thì kh
 | `rules/protected-paths.txt` | danh sách mẫu cấm | chép nguyên vào cây thử; bảng `ANCHORS` ghi quyết định mong đợi |
 | `.claude/settings.json` | hook `PreToolUse` gắn cho `Write`, `Edit`, `NotebookEdit` và gọi `guard.py` | đọc file thật, kiểm tĩnh |
 
-Mốc đối chiếu nằm ở `.claude/skills/verify-guard-paths/sync.json`: sha256 của `guard.py` và ngày xác nhận. Agent-project không phải git repo nên dùng sha256 thay cho commit. Lần xác nhận gần nhất: 2026-11-19, sha256 `1a14f12a7adbc02f17763fe51ad106c7104b45c6aa526871ca7e79861ccf8062`.
+Mốc đối chiếu nằm ở `.claude/skills/verify-guard-paths/sync.json`: sha256 của `guard.py` và ngày xác nhận. Lần xác nhận gần nhất: 2026-11-27, sha256 `c9f7415972a172b42ab8c40cac9af389d1ff4dcbc17dcbbba685f4fc2a8f4718` (file khung đổi từ `requests/*` sang `tasks/*/request.md`). Cây thử của phép kiểm dùng tên giả `repo/` và `work/`; chúng không cần tồn tại trong Agent-project.
 
 ## Chạy
 

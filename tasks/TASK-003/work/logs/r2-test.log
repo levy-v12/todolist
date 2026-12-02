@@ -1,0 +1,15 @@
+
+> todo-app@0.1.0 test
+> vitest run
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v5.1.1 /home/vylt/Documents/Agent-project/todo-app
+
+
+ Test Files  21 passed (21)
+      Tests  319 passed (319)
+   Start at  09:49:23
+   Duration  1.27s (tests 37%, environment 33%, import 20%, transform 7%, worker 2%)
+
+exit=0

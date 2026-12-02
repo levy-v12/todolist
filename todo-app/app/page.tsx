@@ -1,16 +1,26 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { hasGoogleOAuthEnv } from "@/lib/google-calendar";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "./login/actions";
-import { TodoForm } from "./todo-form";
+import type {
+  GoogleCalendarConnectionInfo,
+  TodoRecord,
+} from "@/lib/todo-views";
+import { TodoWorkspace } from "./todo-workspace";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-8">
-      <Suspense fallback={<p className="text-sm text-zinc-600">Đang tải...</p>}>
-        <HomeContent />
-      </Suspense>
-    </main>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+          <p className="text-sm font-medium text-slate-600">
+            Đang tải không gian làm việc...
+          </p>
+        </div>
+      }
+    >
+      <HomeContent />
+    </Suspense>
   );
 }
 
@@ -21,51 +31,91 @@ async function HomeContent() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data: todos, error } = await supabase
+  let todos: TodoRecord[] = [];
+  let loadError = false;
+
+  const { data: fullTodos, error: fullError } = await supabase
     .from("todos")
-    .select("id, title, created_at")
+    .select(
+      "id, title, is_done, created_at, due_at, google_event_id, google_event_link, content, attachments, reminder_minutes, status, priority, category, start_at",
+    )
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
 
+  if (fullError) {
+    // Tương thích ngược nếu database chưa chạy các migration mới nhất: thiếu
+    // cột mới thì status suy ra từ is_done, priority/category/start_at là null.
+    const { data: scheduleTodos, error: scheduleError } = await supabase
+      .from("todos")
+      .select(
+        "id, title, is_done, created_at, due_at, google_event_id, google_event_link",
+      )
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false });
+    if (scheduleError) {
+      const { data: basicTodos, error: basicError } = await supabase
+        .from("todos")
+        .select("id, title, is_done, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+      if (basicError) {
+        loadError = true;
+      } else {
+        todos = basicTodos ?? [];
+      }
+    } else {
+      todos = scheduleTodos ?? [];
+    }
+  } else {
+    todos = fullTodos ?? [];
+  }
+
+  const googleConnection: GoogleCalendarConnectionInfo = {
+    enabled: false,
+    googleEmail: null,
+    hasOAuthConfig: hasGoogleOAuthEnv(),
+    needsReauth: false,
+  };
+
+  type ConnectionState = {
+    enabled: boolean;
+    mode: string;
+    google_email: string | null;
+    needs_reauth?: boolean;
+  };
+  // Không chọn cột token: trình duyệt chỉ nhận trạng thái không nhạy cảm.
+  const connResult = await supabase
+    .from("google_calendar_connections")
+    .select("enabled, mode, google_email, needs_reauth")
+    .eq("user_id", user.id)
+    .maybeSingle<ConnectionState>();
+  // Tương thích ngược nếu database chưa chạy migration mới nhất.
+  const conn = connResult.error
+    ? (
+        await supabase
+          .from("google_calendar_connections")
+          .select("enabled, mode, google_email")
+          .eq("user_id", user.id)
+          .maybeSingle<ConnectionState>()
+      ).data
+    : connResult.data;
+
+  if (conn) {
+    // Dòng mode = 'demo' (chế độ demo đã gỡ) được coi là chưa liên kết.
+    googleConnection.enabled = Boolean(conn.enabled) && conn.mode === "oauth";
+    googleConnection.googleEmail = googleConnection.enabled
+      ? (conn.google_email ?? null)
+      : null;
+    googleConnection.needsReauth =
+      !googleConnection.enabled && Boolean(conn.needs_reauth);
+  }
+
   return (
-    <>
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <p className="min-w-0 break-words text-sm text-zinc-700">
-          Đăng nhập với{" "}
-          <span className="font-medium text-zinc-900">{user.email}</span>
-        </p>
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-900 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            Đăng xuất
-          </button>
-        </form>
-      </header>
-
-      <h1 className="text-2xl font-semibold text-blue-700">Việc cần làm</h1>
-
-      <TodoForm />
-
-      {error ? (
-        <p role="alert" className="text-sm text-red-700">
-          Không thể tải danh sách công việc. Vui lòng thử lại.
-        </p>
-      ) : !todos || todos.length === 0 ? (
-        <p className="text-sm text-zinc-600">Chưa có công việc nào.</p>
-      ) : (
-        <ul className="flex flex-col gap-2">
-          {todos.map((todo) => (
-            <li
-              key={todo.id}
-              className="break-words rounded-md border border-l-4 border-blue-200 border-l-blue-600 bg-blue-50 px-3 py-2 text-zinc-900"
-            >
-              {todo.title}
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
+    <TodoWorkspace
+      initialTodos={todos}
+      userEmail={user.email ?? ""}
+      loadError={loadError}
+      googleConnection={googleConnection}
+    />
   );
 }
