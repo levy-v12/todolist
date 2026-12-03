@@ -1,3 +1,15 @@
+
+<<<<<<< HEAD
+#.env*
+!.env.example
+
+node_modules/
+.next/
+__pycache__/
+*.tsbuildinfo
+
+backups/
+=======
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
@@ -40,3 +52,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+>>>>>>> origin/main

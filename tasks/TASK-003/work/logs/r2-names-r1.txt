@@ -1,0 +1,304 @@
+✓ tests/add-todo-action.test.ts > addTodo > chưa đăng nhập: không gọi insert và trả về lỗi
+✓ tests/add-todo-action.test.ts > addTodo > Supabase trả lỗi: trả về thông báo lỗi và giữ nội dung đã nhập
+✓ tests/add-todo-action.test.ts > addTodo > tiêu đề dài 201 ký tự: không gọi insert và trả về lỗi
+✓ tests/add-todo-action.test.ts > addTodo > tiêu đề hợp lệ: gọi insert đúng một lần với tiêu đề đã bỏ khoảng trắng, không có user_id
+✓ tests/add-todo-action.test.ts > addTodo > tiêu đề rỗng: không gọi insert và trả về lỗi
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > không có next: mặc định /reset-password
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > loại "email_change" không phải recovery: từ chối, không gọi verifyOtp
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > loại "email" không phải recovery: từ chối, không gọi verifyOtp
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > loại "invite" không phải recovery: từ chối, không gọi verifyOtp
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > loại "" không phải recovery: từ chối, không gọi verifyOtp
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > loại "magiclink" không phải recovery: từ chối, không gọi verifyOtp
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > loại "signup" không phải recovery: từ chối, không gọi verifyOtp
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > next là đường dẫn nội bộ khác: được giữ
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > next trỏ ra ngoài "//evil.example": dùng /reset-password
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > next trỏ ra ngoài "/\\evil.example": dùng /reset-password
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > next trỏ ra ngoài "evil.example": dùng /reset-password
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > next trỏ ra ngoài "https://evil.example/x": dùng /reset-password
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > next trỏ ra ngoài "javascript:alert(1)": dùng /reset-password
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > Supabase báo lỗi (hết hạn): chuyển về /forgot-password kèm mã lỗi
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > Supabase ném lỗi: chuyển về /forgot-password
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > tham số code (PKCE) không được hỗ trợ: từ chối, không đổi phiên
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > thiếu tham số: chuyển về /forgot-password kèm mã lỗi
+✓ tests/auth-confirm-route.test.ts > GET /auth/confirm > token_hash + type=recovery hợp lệ: verifyOtp rồi chuyển tới /reset-password
+✓ tests/auth-routes.test.ts > authRedirectTarget > chưa đăng nhập vào /login và /register thì cho đi tiếp
+✓ tests/auth-routes.test.ts > authRedirectTarget > chưa đăng nhập vào / thì chuyển sang /login
+✓ tests/auth-routes.test.ts > authRedirectTarget > đã đăng nhập vào /login và /register thì chuyển về /
+✓ tests/auth-routes.test.ts > authRedirectTarget > đã đăng nhập vào / thì cho đi tiếp
+✓ tests/auth-routes.test.ts > authRedirectTarget: quên / đặt lại mật khẩu > chưa đăng nhập vào /forgot-password và route xác nhận thì cho đi tiếp
+✓ tests/auth-routes.test.ts > authRedirectTarget: quên / đặt lại mật khẩu > đã đăng nhập vào /forgot-password thì chuyển về /
+✓ tests/auth-routes.test.ts > authRedirectTarget: quên / đặt lại mật khẩu > /reset-password cần đăng nhập: chưa có phiên thì chuyển đi, có phiên thì cho vào
+✓ tests/auth-routes.test.ts > authRedirectTarget: quên / đặt lại mật khẩu > route xác nhận cho đi tiếp cả khi đã đăng nhập
+✓ tests/forgot-password-action.test.ts > requestPasswordReset > dùng x-forwarded-host và x-forwarded-proto khi có; localhost dùng http
+✓ tests/forgot-password-action.test.ts > requestPasswordReset > email hợp lệ: gọi Supabase với redirectTo về route xác nhận của app và trả thông báo trung tính
+✓ tests/forgot-password-action.test.ts > requestPasswordReset > email rỗng: báo lỗi tiếng Việt, không gọi Supabase
+✓ tests/forgot-password-action.test.ts > requestPasswordReset > giới hạn tần suất: báo thao tác quá nhanh
+✓ tests/forgot-password-action.test.ts > requestPasswordReset > lỗi gửi khác: báo lỗi tiếng Việt
+✓ tests/forgot-password-action.test.ts > requestPasswordReset > ném lỗi mạng: báo lỗi kết nối
+✓ tests/forgot-password-action.test.ts > requestPasswordReset > thông báo giống nhau cho mọi email khi Supabase không lỗi (không lộ email đã đăng ký)
+✓ tests/google-calendar-actions.test.ts > disconnectGoogleCalendar (server action tắt toggle) > chưa đăng nhập: không đụng DB
+✓ tests/google-calendar-actions.test.ts > disconnectGoogleCalendar (server action tắt toggle) > lỗi DB: báo lỗi chung, không lộ chi tiết, không làm mới trang
+✓ tests/google-calendar-actions.test.ts > disconnectGoogleCalendar (server action tắt toggle) > sau khi tắt, 'Đồng bộ ngay' không gửi request tới Google
+✓ tests/google-calendar-actions.test.ts > disconnectGoogleCalendar (server action tắt toggle) > thành công: toggle về tắt, xoá token, làm mới trang
+✓ tests/google-calendar-actions.test.ts > đồng bộ khi sửa tiêu đề và xoá Todo > Google lỗi khi sửa tiêu đề: vẫn lưu tiêu đề, không báo lỗi sửa
+✓ tests/google-calendar-actions.test.ts > đồng bộ khi sửa tiêu đề và xoá Todo > sửa tiêu đề: cập nhật sự kiện đã đồng bộ
+✓ tests/google-calendar-actions.test.ts > đồng bộ khi sửa tiêu đề và xoá Todo > xoá Todo đã đồng bộ: xoá luôn sự kiện trên Google
+✓ tests/google-calendar-actions.test.ts > đồng bộ khi sửa tiêu đề và xoá Todo > xoá Todo khi chưa liên kết: không gửi request nào
+✓ tests/google-calendar-actions.test.ts > đồng bộ khi sửa tiêu đề và xoá Todo > xoá Todo khi Google lỗi: Todo vẫn bị xoá, thao tác không thất bại
+✓ tests/google-calendar-actions.test.ts > nhắc nhở theo từng Todo trong addTodo > chọn nhắc nhở: lưu reminder_minutes và đồng bộ sự kiện với override tương ứng
+✓ tests/google-calendar-actions.test.ts > nhắc nhở theo từng Todo trong addTodo > giá trị nhắc nhở không hợp lệ (-1): từ chối, không insert
+✓ tests/google-calendar-actions.test.ts > nhắc nhở theo từng Todo trong addTodo > giá trị nhắc nhở không hợp lệ (7): từ chối, không insert
+✓ tests/google-calendar-actions.test.ts > nhắc nhở theo từng Todo trong addTodo > giá trị nhắc nhở không hợp lệ (99999): từ chối, không insert
+✓ tests/google-calendar-actions.test.ts > nhắc nhở theo từng Todo trong addTodo > giá trị nhắc nhở không hợp lệ (abc): từ chối, không insert
+✓ tests/google-calendar-actions.test.ts > nhắc nhở theo từng Todo trong addTodo > mặc định tắt: không ghi reminder_minutes (thêm Todo cũ vẫn dùng insert tối giản)
+✓ tests/google-calendar-actions.test.ts > syncGoogleCalendarNow > quyền bị thu hồi: trả thông báo cần liên kết lại và làm mới trang
+✓ tests/google-calendar-actions.test.ts > updateTodoDetails > bỏ due_at: xoá sự kiện trên Google và gỡ liên kết sự kiện khỏi Todo
+✓ tests/google-calendar-actions.test.ts > updateTodoDetails > chưa liên kết Google: lưu bình thường, không gửi request nào
+✓ tests/google-calendar-actions.test.ts > updateTodoDetails > chuyển nhắc nhở về Tắt: lưu null và gửi overrides rỗng (không để Google tự thêm mặc định)
+✓ tests/google-calendar-actions.test.ts > updateTodoDetails > đổi nhắc nhở: lưu giá trị mới, PATCH sự kiện với override mới
+✓ tests/google-calendar-actions.test.ts > updateTodoDetails > giá trị nhắc nhở không hợp lệ: từ chối, không ghi gì
+✓ tests/google-calendar-actions.test.ts > updateTodoDetails > Google lỗi khi đồng bộ: Todo vẫn được lưu, trả cảnh báo thay vì lỗi
+✓ tests/google-calendar-actions.test.ts > updateTodoDetails > không gửi trường nhắc nhở: giữ nguyên giá trị đang lưu, kể cả giá trị ngoài danh sách
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > bắt đầu đúng due_at, kết thúc sau 1 giờ, cùng múi giờ UTC
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > có quy tắc lặp thì thêm recurrence
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > giữ đúng thời điểm khi due_at có offset khác UTC
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > mô tả là văn bản thuần của nội dung Todo
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > mô tả quá dài bị cắt ở giới hạn an toàn của Google
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > nhắc nhở của từng Todo được xử lý độc lập
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > nhắc nhở không ánh xạ được: gửi không nhắc nhở, không ném lỗi
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > tiêu đề khớp Todo, kể cả khi Todo đã xong (không thêm tiền tố)
+✓ tests/google-calendar-event.test.ts > buildCalendarEventPayload: ánh xạ Todo -> sự kiện > Todo không có mô tả: gửi chuỗi rỗng để PATCH xoá mô tả cũ
+✓ tests/google-calendar-event.test.ts > deleteGoogleCalendarEvent > 200 được coi là đã xoá
+✓ tests/google-calendar-event.test.ts > deleteGoogleCalendarEvent > 204 được coi là đã xoá
+✓ tests/google-calendar-event.test.ts > deleteGoogleCalendarEvent > 404 được coi là đã xoá
+✓ tests/google-calendar-event.test.ts > deleteGoogleCalendarEvent > 410 được coi là đã xoá
+✓ tests/google-calendar-event.test.ts > deleteGoogleCalendarEvent > lỗi 400 không bị bỏ qua mà được báo lên
+✓ tests/google-calendar-event.test.ts > googleEventIdForTodo > không phải UUID thì không đặt id
+✓ tests/google-calendar-event.test.ts > googleEventIdForTodo > suy ra id hợp lệ cho Google (chữ thường a-v, 0-9) từ UUID
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > 403 do thiếu quyền không thử lại
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > 403 rateLimitExceeded được coi là giới hạn request và thử lại
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > 429 kéo dài: dừng sau 3 lần gọi và báo rate_limited
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > 429 rồi thành công: thử lại và tôn trọng Retry-After (có giới hạn)
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > 503 kéo dài: báo unavailable sau khi hết lượt thử
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > lỗi mạng kéo dài: báo network
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > lỗi mạng rồi thành công: thử lại
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > Retry-After quá lớn bị chặn ở mức tối đa 5 giây
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > thông báo lỗi và log không chứa token hay nội dung phản hồi
+✓ tests/google-calendar-event.test.ts > thử lại, timeout và giới hạn request > timeout (AbortSignal.timeout) kéo dài: báo timeout, mỗi lần gọi có signal
+✓ tests/google-calendar-event.test.ts > upsertGoogleCalendarEvent > 400 từ Google: báo lỗi bị từ chối, không thử lại
+✓ tests/google-calendar-event.test.ts > upsertGoogleCalendarEvent > chưa có sự kiện: POST một lần với đúng nội dung và id suy ra từ Todo
+✓ tests/google-calendar-event.test.ts > upsertGoogleCalendarEvent > đã có sự kiện: PATCH đúng id, không POST (không tạo trùng)
+✓ tests/google-calendar-event.test.ts > upsertGoogleCalendarEvent > Google không trả id: báo lỗi dữ liệu không hợp lệ
+✓ tests/google-calendar-event.test.ts > upsertGoogleCalendarEvent > PATCH gặp 404 (sự kiện không còn): tạo sự kiện mới thay vì báo lỗi
+✓ tests/google-calendar-event.test.ts > upsertGoogleCalendarEvent > PATCH gặp 410 (sự kiện không còn): tạo sự kiện mới thay vì báo lỗi
+✓ tests/google-calendar-event.test.ts > upsertGoogleCalendarEvent > POST gặp 409 (sự kiện đã tạo ở lần trước): chuyển sang PATCH, không trùng
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > bật nhiều lần: chỉ có một dòng kết nối, không tạo liên kết trùng
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > cấp quyền thành công: lưu token ở server, bật liên kết, đồng bộ Todo, trả trang chỉ có email
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > chưa đăng nhập: chuyển tới /login, không đổi mã
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > có state đúng nhưng thiếu code: từ chối
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > đổi mã gửi đúng client_id, secret, redirect_uri tới Google
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > email chứa ký tự HTML được thoát, không chèn được script
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > Google không trả refresh token: không lưu liên kết
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > Google từ chối đổi mã: báo lỗi, không lưu, trang không chứa mã hay secret
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > không lưu được kết nối vào DB: báo lỗi và thu hồi token, không đồng bộ
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > liên kết thành công nhưng đồng bộ lỗi: vẫn báo đã liên kết kèm cảnh báo, Todo không đổi
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > lỗi khác từ Google: không lưu liên kết và không phản chiếu mã lỗi thô vào trang
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > lỗi mạng khi đổi mã: báo lỗi, không lưu
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > người dùng bỏ chọn quyền Calendar: không lưu liên kết và thu hồi token vừa cấp
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > người dùng từ chối quyền (access_denied): không lưu liên kết, thông báo huỷ
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > state không hợp lệ (state rỗng): từ chối, không gọi Google, không lưu gì
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > state không hợp lệ (state sai): từ chối, không gọi Google, không lưu gì
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > state không hợp lệ (thiếu cookie state): từ chối, không gọi Google, không lưu gì
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/callback > state không hợp lệ (thiếu state): từ chối, không gọi Google, không lưu gì
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/connect: bật toggle -> khởi tạo luồng cấp quyền > chưa đăng nhập: chuyển tới /login, không khởi tạo OAuth
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/connect: bật toggle -> khởi tạo luồng cấp quyền > chuyển hướng sang Google với quyền tối thiểu, offline, state và cookie httpOnly
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/connect: bật toggle -> khởi tạo luồng cấp quyền > mỗi lần bật tạo state mới (không dùng lại state cũ)
+✓ tests/google-calendar-routes.test.ts > GET /api/google-calendar/connect: bật toggle -> khởi tạo luồng cấp quyền > server chưa cấu hình GOOGLE_CLIENT_ID/SECRET: báo lỗi dễ hiểu, không chuyển hướng, không đặt cookie
+✓ tests/google-calendar-sync.test.ts > disconnectGoogleCalendarForUser (tắt toggle) > không ghi được DB: báo lỗi và KHÔNG thu hồi token (trạng thái vẫn nhất quán)
+✓ tests/google-calendar-sync.test.ts > disconnectGoogleCalendarForUser (tắt toggle) > sau khi ngắt: đồng bộ không gửi request nào tới Google
+✓ tests/google-calendar-sync.test.ts > disconnectGoogleCalendarForUser (tắt toggle) > thu hồi ở Google thất bại: vẫn ngắt liên kết thành công
+✓ tests/google-calendar-sync.test.ts > disconnectGoogleCalendarForUser (tắt toggle) > xoá token khỏi DB, đặt chưa liên kết, thu hồi token ở Google, không đụng Todo
+✓ tests/google-calendar-sync.test.ts > đồng bộ lặp không tạo sự kiện trùng > lần 2 PATCH đúng sự kiện đã lưu, không POST thêm
+✓ tests/google-calendar-sync.test.ts > đồng bộ lặp không tạo sự kiện trùng > lần trước tạo sự kiện nhưng chưa lưu được id: lần sau gặp 409 và PATCH, không trùng
+✓ tests/google-calendar-sync.test.ts > đồng bộ lặp không tạo sự kiện trùng > sự kiện đã bị xoá trên Google (404): tạo lại và cập nhật id mới, chỉ một sự kiện
+✓ tests/google-calendar-sync.test.ts > lỗi API khi đồng bộ > 429 kéo dài: báo giới hạn request, Todo không đổi
+✓ tests/google-calendar-sync.test.ts > lỗi API khi đồng bộ > Google lỗi 500 kéo dài: dừng lượt đồng bộ, Todo giữ nguyên, thông báo không lộ token
+✓ tests/google-calendar-sync.test.ts > lỗi API khi đồng bộ > không tải được danh sách Todo: báo lỗi, không gọi Google
+✓ tests/google-calendar-sync.test.ts > lỗi API khi đồng bộ > một sự kiện bị Google từ chối (400): các Todo khác vẫn được đồng bộ
+✓ tests/google-calendar-sync.test.ts > lỗi API khi đồng bộ > timeout: báo lỗi, Todo không đổi
+✓ tests/google-calendar-sync.test.ts > refresh token > access token hết hạn + refresh thành công: lưu token mới ở server rồi đồng bộ
+✓ tests/google-calendar-sync.test.ts > refresh token > Calendar trả 401: làm mới token đúng một lần rồi thử lại thành công
+✓ tests/google-calendar-sync.test.ts > refresh token > hết hạn và không có refresh token: chuyển về chưa liên kết
+✓ tests/google-calendar-sync.test.ts > refresh token > invalid_grant (bị thu hồi): chuyển về chưa liên kết, xoá token, yêu cầu liên kết lại, không gọi Calendar
+✓ tests/google-calendar-sync.test.ts > refresh token > refresh gặp lỗi tạm thời (503 kéo dài): báo lỗi, KHÔNG ngắt liên kết
+✓ tests/google-calendar-sync.test.ts > refresh token > thiếu GOOGLE_CLIENT_ID/SECRET khi refresh: báo lỗi cấu hình, không ngắt liên kết
+✓ tests/google-calendar-sync.test.ts > refresh token > token còn hạn: không gọi refresh
+✓ tests/google-calendar-sync.test.ts > removeTodoFromGoogleCalendarIfLinked > chưa liên kết: không gửi request
+✓ tests/google-calendar-sync.test.ts > removeTodoFromGoogleCalendarIfLinked > đã liên kết: DELETE sự kiện
+✓ tests/google-calendar-sync.test.ts > removeTodoFromGoogleCalendarIfLinked > dòng demo cũ: không gửi request
+✓ tests/google-calendar-sync.test.ts > removeTodoFromGoogleCalendarIfLinked > Google lỗi: không ném, trả ok=false kèm thông báo an toàn
+✓ tests/google-calendar-sync.test.ts > removeTodoFromGoogleCalendarIfLinked > không có dòng: không gửi request
+✓ tests/google-calendar-sync.test.ts > syncTodosWithGoogleCalendar: điều kiện đồng bộ > chỉ đồng bộ Todo được chỉ định khi truyền specificTodoId
+✓ tests/google-calendar-sync.test.ts > syncTodosWithGoogleCalendar: điều kiện đồng bộ > chỉ ghi google_event_id và google_event_link; không đụng tới dữ liệu gốc của Todo
+✓ tests/google-calendar-sync.test.ts > syncTodosWithGoogleCalendar: điều kiện đồng bộ > chưa có dòng kết nối: không gửi request nào tới Google và không sửa Todo
+✓ tests/google-calendar-sync.test.ts > syncTodosWithGoogleCalendar: điều kiện đồng bộ > đã tắt: không gửi request nào tới Google và không sửa Todo
+✓ tests/google-calendar-sync.test.ts > syncTodosWithGoogleCalendar: điều kiện đồng bộ > đồng bộ cả Todo cũ lẫn mới có due_at; Todo không có due_at không tạo sự kiện
+✓ tests/google-calendar-sync.test.ts > syncTodosWithGoogleCalendar: điều kiện đồng bộ > dòng demo cũ: không gửi request nào tới Google và không sửa Todo
+✓ tests/google-calendar-sync.test.ts > syncTodosWithGoogleCalendar: điều kiện đồng bộ > due_at không hợp lệ: bỏ qua, không tạo sự kiện sai lệch
+✓ tests/google-calendar-sync.test.ts > syncTodosWithGoogleCalendar: điều kiện đồng bộ > truyền nội dung, nhắc nhở và quy tắc lặp của từng Todo sang sự kiện của chính nó
+✓ tests/google-calendar-sync.test.ts > trạng thái liên kết > chỉ kết nối OAuth đang bật mới là đã liên kết; dòng demo cũ là chưa liên kết
+✓ tests/google-calendar.test.ts > google-calendar helpers > buildCalendarEventPayload đặt thời lượng 1 giờ từ due_at
+✓ tests/google-calendar.test.ts > google-calendar helpers > buildGoogleAuthUrl tạo đúng URL Google OAuth kèm scope calendar.events
+✓ tests/google-calendar.test.ts > google-calendar helpers > getGoogleOAuthConfig trả về configured=false khi thiếu biến môi trường
+✓ tests/google-calendar.test.ts > google-calendar helpers > syncTodosWithGoogleCalendar đồng bộ các task có due_at lên Google Calendar API
+✓ tests/login-actions.test.ts > signIn / signUp > đăng ký có phiên ngay thì chuyển về /
+✓ tests/login-actions.test.ts > signIn / signUp > đăng ký khi Supabase đòi xác nhận email: báo kiểm tra email, không chuyển trang
+✓ tests/login-actions.test.ts > signIn / signUp > đăng nhập thành công thì chuyển về /
+✓ tests/login-actions.test.ts > signIn / signUp > sai thông tin thì trả về lỗi tiếng Việt và không chuyển trang
+✓ tests/login-actions.test.ts > signIn / signUp > thiếu email hoặc mật khẩu thì không gọi Supabase
+✓ tests/note-content.test.ts > note-content helpers > chấp nhận các định dạng ảnh jpg, jpeg, png, raw, heic, svg, gif và từ chối định dạng khác
+✓ tests/note-content.test.ts > note-content helpers > extractPlainTextFromHtml trích xuất văn bản thuần sạch
+✓ tests/note-content.test.ts > note-content helpers > sanitizeNoteHtml giữ lại typography/style hợp lệ và loại bỏ mã độc
+✓ tests/note-content.test.ts > note-content helpers > validateAttachmentBatch giới hạn tổng dung lượng không quá 20 MB trong 1 note
+✓ tests/note-content.test.ts > note-content helpers > validateAttachmentsPayload từ chối path không an toàn hoặc vượt quá 20 MB
+✓ tests/password-field.test.tsx > nút mắt ẩn/hiện mật khẩu > đăng nhập: mặc định ẩn, bấm thì hiện, bấm lần nữa thì ẩn lại
+✓ tests/password-field.test.tsx > nút mắt ẩn/hiện mật khẩu > đặt lại mật khẩu: hai ô, mỗi ô một nút độc lập, mặc định ẩn
+✓ tests/password-field.test.tsx > nút mắt ẩn/hiện mật khẩu > giữ id, name, autoComplete của ô mật khẩu
+✓ tests/password-field.test.tsx > nút mắt ẩn/hiện mật khẩu > nút là type=button và không gửi form
+✓ tests/reminders.test.ts > nhãn tiếng Việt > có đủ 7 lựa chọn theo yêu cầu
+✓ tests/reminders.test.ts > nhãn tiếng Việt > formatReminderLabel và reminderToFormValue
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > 0 phút: một override popup đúng số phút
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > 10 phút: một override popup đúng số phút
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > 1440 phút: một override popup đúng số phút
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > 30 phút: một override popup đúng số phút
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > 40320 phút: một override popup đúng số phút
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > 5 phút: một override popup đúng số phút
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > 60 phút: một override popup đúng số phút
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > giá trị không ánh xạ được (1.5): gửi không nhắc nhở thay vì đoán
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > giá trị không ánh xạ được (-1): gửi không nhắc nhở thay vì đoán
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > giá trị không ánh xạ được ("30"): gửi không nhắc nhở thay vì đoán
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > giá trị không ánh xạ được (40321): gửi không nhắc nhở thay vì đoán
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > giá trị không ánh xạ được ({}): gửi không nhắc nhở thay vì đoán
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > giá trị không ánh xạ được (null): gửi không nhắc nhở thay vì đoán
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > giá trị không ánh xạ được (null): gửi không nhắc nhở thay vì đoán
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > giá trị không ánh xạ được (true): gửi không nhắc nhở thay vì đoán
+✓ tests/reminders.test.ts > toGoogleReminders: ánh xạ nhắc nhở sang Google Calendar > tắt (null/undefined): useDefault=false và không có override
+✓ tests/reminders.test.ts > validateReminderMinutes > bỏ khoảng trắng hai đầu
+✓ tests/reminders.test.ts > validateReminderMinutes > không gửi hoặc gửi rỗng nghĩa là tắt nhắc nhở
+✓ tests/reminders.test.ts > validateReminderMinutes > nhận lựa chọn 0 phút
+✓ tests/reminders.test.ts > validateReminderMinutes > nhận lựa chọn 10 phút
+✓ tests/reminders.test.ts > validateReminderMinutes > nhận lựa chọn 1440 phút
+✓ tests/reminders.test.ts > validateReminderMinutes > nhận lựa chọn 30 phút
+✓ tests/reminders.test.ts > validateReminderMinutes > nhận lựa chọn 5 phút
+✓ tests/reminders.test.ts > validateReminderMinutes > nhận lựa chọn 60 phút
+✓ tests/reminders.test.ts > validateReminderMinutes > từ chối giá trị không phải chuỗi
+✓ tests/reminders.test.ts > validateReminderMinutes > từ chối giá trị ngoài danh sách "1.5"
+✓ tests/reminders.test.ts > validateReminderMinutes > từ chối giá trị ngoài danh sách "1e3"
+✓ tests/reminders.test.ts > validateReminderMinutes > từ chối giá trị ngoài danh sách "-5"
+✓ tests/reminders.test.ts > validateReminderMinutes > từ chối giá trị ngoài danh sách "7"
+✓ tests/reminders.test.ts > validateReminderMinutes > từ chối giá trị ngoài danh sách "99999"
+✓ tests/reminders.test.ts > validateReminderMinutes > từ chối giá trị ngoài danh sách "abc"
+✓ tests/reset-password-action.test.ts > updatePassword > chưa có phiên: báo lỗi, không đổi mật khẩu
+✓ tests/reset-password-action.test.ts > updatePassword > để trống: báo lỗi
+✓ tests/reset-password-action.test.ts > updatePassword > hai ô không khớp: báo lỗi, không gọi Supabase
+✓ tests/reset-password-action.test.ts > updatePassword > ném lỗi mạng: báo lỗi kết nối
+✓ tests/reset-password-action.test.ts > updatePassword > quá ngắn: báo lỗi độ dài tối thiểu
+✓ tests/reset-password-action.test.ts > updatePassword > Supabase báo weak_password: ánh xạ sang tiếng Việt
+✓ tests/reset-password-action.test.ts > updatePassword > Supabase lỗi khác: báo lỗi chung bằng tiếng Việt
+✓ tests/reset-password-action.test.ts > updatePassword > thành công: đổi mật khẩu rồi chuyển về /
+✓ tests/supabase-env.test.ts > getSupabaseEnv > báo lỗi nêu rõ tên cả hai biến khi thiếu
+✓ tests/supabase-env.test.ts > getSupabaseEnv > chỉ nêu tên biến còn thiếu
+✓ tests/supabase-env.test.ts > getSupabaseEnv > trả về giá trị khi đủ biến
+✓ tests/supabase-server.test.ts > createClient (server) > gọi connection() trước khi tạo client để việc đọc phiên chỉ chạy ở request thật
+✓ tests/todo-mutations.test.ts > deleteTodo > gọi delete đúng một lần, không gọi update
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > 0 dòng bị tác động: trả lỗi và vẫn làm mới danh sách
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > chưa đăng nhập: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > getUser ném lỗi: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > id không phải UUID ("1; drop table todos"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > id không phải UUID ("3f2b8c1e-9a4d-4c55-8e0a-1b2c3d4e5f60x"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > id không phải UUID ("abc"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > id không phải UUID (""): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > lọc cả theo user_id của người đang đăng nhập
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > lọc theo id đã gửi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > Supabase ném ngoại lệ: trả lỗi, không làm mới, không lộ chi tiết nội bộ
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > Supabase trả lỗi: thông báo không lộ chi tiết nội bộ
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > Supabase trả lỗi: trả lỗi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > tham số không phải FormData: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > thành công: báo ok và làm mới danh sách
+✓ tests/todo-mutations.test.ts > deleteTodo: tình huống chung > thiếu id: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > isUuid > nhận UUID hợp lệ, từ chối giá trị khác
+✓ tests/todo-mutations.test.ts > setTodoDone > giá trị is_done lạ: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone > is_done=false: gọi update đúng một lần với đúng giá trị
+✓ tests/todo-mutations.test.ts > setTodoDone > is_done=true: gọi update đúng một lần với đúng giá trị
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > 0 dòng bị tác động: trả lỗi và vẫn làm mới danh sách
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > chưa đăng nhập: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > getUser ném lỗi: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > id không phải UUID ("1; drop table todos"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > id không phải UUID ("3f2b8c1e-9a4d-4c55-8e0a-1b2c3d4e5f60x"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > id không phải UUID ("abc"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > id không phải UUID (""): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > lọc cả theo user_id của người đang đăng nhập
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > lọc theo id đã gửi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > Supabase ném ngoại lệ: trả lỗi, không làm mới, không lộ chi tiết nội bộ
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > Supabase trả lỗi: thông báo không lộ chi tiết nội bộ
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > Supabase trả lỗi: trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > tham số không phải FormData: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > thành công: báo ok và làm mới danh sách
+✓ tests/todo-mutations.test.ts > setTodoDone: tình huống chung > thiếu id: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle > tiêu đề hợp lệ: update đúng một lần với tiêu đề đã bỏ khoảng trắng, không có user_id hay is_done
+✓ tests/todo-mutations.test.ts > updateTodoTitle > tiêu đề quá dài: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle > tiêu đề rỗng: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > 0 dòng bị tác động: trả lỗi và vẫn làm mới danh sách
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > chưa đăng nhập: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > getUser ném lỗi: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > id không phải UUID ("1; drop table todos"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > id không phải UUID ("3f2b8c1e-9a4d-4c55-8e0a-1b2c3d4e5f60x"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > id không phải UUID ("abc"): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > id không phải UUID (""): không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > lọc cả theo user_id của người đang đăng nhập
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > lọc theo id đã gửi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > Supabase ném ngoại lệ: trả lỗi, không làm mới, không lộ chi tiết nội bộ
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > Supabase trả lỗi: thông báo không lộ chi tiết nội bộ
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > Supabase trả lỗi: trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > tham số không phải FormData: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > thành công: báo ok và làm mới danh sách
+✓ tests/todo-mutations.test.ts > updateTodoTitle: tình huống chung > thiếu id: không truy vấn và trả lỗi
+✓ tests/todo-mutations.test.ts > updateTodoTitle > title là File: không truy vấn và trả lỗi
+✓ tests/todos.test.ts > validateDueAt > cho phép rỗng hoặc null thành null
+✓ tests/todos.test.ts > validateDueAt > chuẩn hoá chuỗi ngày giờ hợp lệ sang ISO
+✓ tests/todos.test.ts > validateDueAt > từ chối chuỗi ngày giờ không hợp lệ
+✓ tests/todos.test.ts > validateTitle > bỏ khoảng trắng hai đầu
+✓ tests/todos.test.ts > validateTitle > nhận tiêu đề dài đúng 200 ký tự
+✓ tests/todos.test.ts > validateTitle > tính độ dài sau khi bỏ khoảng trắng hai đầu
+✓ tests/todos.test.ts > validateTitle > từ chối chuỗi rỗng
+✓ tests/todos.test.ts > validateTitle > từ chối chuỗi toàn khoảng trắng
+✓ tests/todos.test.ts > validateTitle > từ chối giá trị không phải chuỗi
+✓ tests/todos.test.ts > validateTitle > từ chối tiêu đề dài 201 ký tự
+✓ tests/todo-views.test.ts > todo-views helpers > filterTodos lọc theo trạng thái và từ khoá tìm kiếm
+✓ tests/todo-views.test.ts > todo-views helpers > formatDateKeyVi và formatMonthYearVi định dạng đúng tiếng Việt
+✓ tests/todo-views.test.ts > todo-views helpers > getCalendarDays tạo lưới 7 cột bắt đầu từ Thứ 2
+✓ tests/todo-views.test.ts > todo-views helpers > getTodoCounts tính đúng tổng, hôm nay, đang làm, đã xong
+✓ tests/todo-views.test.ts > todo-views helpers > groupTodosByDate gom nhóm các ghi chú theo ngày
+✓ tests/todo-views.test.ts > todo-views helpers > shiftMonth chuyển qua lại giữa các năm đúng
+✓ tests/todo-views.test.ts > todo-views helpers > toLocalDateKey trả về YYYY-MM-DD hoặc chuỗi rỗng nếu không hợp lệ
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > bấm nút Thêm note mở popup kích thước 800x800 với bộ công cụ typography, phím tắt, thêm ảnh và ô hẹn ngày giờ
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > bật toggle mở cửa sổ liên kết; bấm Tiếp tục với Google mở popup tới route connect
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > cấp quyền thành công: đóng cửa sổ, làm mới dữ liệu server và báo thành công
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > đã liên kết thì toggle bật và hiển thị email, phản ánh trạng thái server
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > đóng popup mà chưa cấp quyền: báo đã huỷ, toggle vẫn tắt, cho thử lại
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > hiển thị mục Liên kết Google Calendar; chưa liên kết thì toggle tắt
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > không còn chế độ xem trước/demo ở giao diện
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > quyền bị thu hồi: toggle tắt kèm lời nhắc liên kết lại
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > server chưa cấu hình Google OAuth: báo rõ, không có nút liên kết, toggle vẫn tắt
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > tắt toggle: gọi ngắt liên kết rồi làm mới trạng thái từ server
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > tắt toggle thất bại: hiện lỗi và toggle vẫn phản ánh trạng thái server (bật)
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > tin nhắn từ origin khác bị bỏ qua
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > trình duyệt chặn popup: báo lỗi dễ hiểu
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > từ chối hoặc lỗi cấp quyền: hiện thông báo, toggle vẫn tắt, không làm mới trạng thái liên kết
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > chuyển đổi qua lại giữa 4 chế độ hiển thị: Grid, List, Lịch, Tab
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > hiển thị sidebar có thể thu gọn/mở rộng, top header và nút thêm note
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > lọc note theo thanh tìm kiếm trên top header và bộ lọc sidebar
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > mở chi tiết task hiển thị ngày giờ hẹn và ngày giờ tạo
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > nhắc nhở theo từng Todo > form tạo có ô Nhắc nhở với 7 lựa chọn tiếng Việt, mặc định Tắt
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > nhắc nhở theo từng Todo > giá trị nhắc nhở ngoài danh sách vẫn hiển thị, không bị đổi âm thầm
+✓ tests/todo-workspace.test.tsx > TodoWorkspace > nhắc nhở theo từng Todo > màn chi tiết hiển thị nhắc nhở đang lưu và chỉ gửi khi người dùng đổi

@@ -1,0 +1,26 @@
+ M .gitignore
+ M README.md
+ M app/actions.ts
+ M app/page.tsx
+ M app/todo-detail-modal.tsx
+ M app/todo-form.tsx
+ M app/todo-item.tsx
+ M app/todo-tabs.tsx
+ M app/todo-workspace.tsx
+ M lib/todo-views.ts
+ M lib/todos.ts
+ M tests/todo-mutations.test.ts
+ M tests/todo-workspace.test.tsx
+?? .env.local
+?? .next/
+?? app/todo-field-selects.tsx
+?? next-env.d.ts
+?? node_modules/
+?? supabase/migrations/20260108000000_todos_status_priority_category_start.sql
+?? tests/migration-v1.test.ts
+?? tests/todo-fields.test.ts
+?? tests/todo-v1-actions.test.ts
+?? tests/todo-views-v1.test.ts
+?? tests/todo-workspace-v1.test.tsx
+?? tsconfig.tsbuildinfo
+exit=0

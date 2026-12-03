@@ -1,0 +1,40 @@
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v5.1.1 /home/vylt/Documents/Agent-project/todo-app
+
+ ✓ tests/google-calendar-popup.test.ts > renderPopupHtml: kênh trả kết quả > opener null (COOP): vẫn phát qua BroadcastChannel đúng tên kênh, rồi thử đóng cửa sổ 3ms
+ ✓ tests/google-calendar-popup.test.ts > renderPopupHtml: kênh trả kết quả > còn opener: gửi cả postMessage lẫn BroadcastChannel 1ms
+ ✓ tests/google-calendar-popup.test.ts > renderPopupHtml: kênh trả kết quả > window.close ném lỗi hoặc không có BroadcastChannel: không làm hỏng script 1ms
+ ✓ tests/google-calendar-popup.test.ts > renderPopupHtml: kênh trả kết quả > nội dung trang nói người dùng có thể đóng cửa sổ; payload không chứa token 0ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > hiển thị sidebar có thể thu gọn/mở rộng, top header và nút thêm note 115ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > chuyển đổi qua lại giữa 4 chế độ hiển thị: Grid, List, Lịch, Tab 54ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > bấm nút Thêm note mở popup kích thước 800x800 với bộ công cụ typography, phím tắt, thêm ảnh và ô hẹn ngày giờ 55ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > mở chi tiết task hiển thị ngày giờ hẹn và ngày giờ tạo 27ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > hiển thị mục Liên kết Google Calendar; chưa liên kết thì toggle tắt 19ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > đã liên kết thì toggle bật và hiển thị email, phản ánh trạng thái server 18ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > không còn chế độ xem trước/demo ở giao diện 27ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > bật toggle mở cửa sổ liên kết; bấm Tiếp tục với Google mở popup tới route connect 24ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > cấp quyền thành công: đóng cửa sổ, làm mới dữ liệu server và báo thành công 32ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > từ chối hoặc lỗi cấp quyền: hiện thông báo, toggle vẫn tắt, không làm mới trạng thái liên kết 45ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > popup.closed trả true (COOP tách nhóm): không báo 'đã đóng cửa sổ', vẫn chờ và cho mở lại hoặc huỷ 45ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > kết quả thành công tới qua BroadcastChannel (opener null): báo thành công, làm mới dữ liệu 33ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > kết quả lỗi tới qua BroadcastChannel: hiện đúng thông báo, toggle vẫn tắt 27ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > kết quả tới qua cả postMessage và BroadcastChannel: chỉ xử lý một lần 30ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > đóng cửa sổ liên kết: đóng BroadcastChannel của cửa sổ chính 26ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > tin nhắn từ origin khác bị bỏ qua 23ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > trình duyệt chặn popup: báo lỗi dễ hiểu 26ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > server chưa cấu hình Google OAuth: báo rõ, không có nút liên kết, toggle vẫn tắt 22ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > tắt toggle: gọi ngắt liên kết rồi làm mới trạng thái từ server 40ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > tắt toggle thất bại: hiện lỗi và toggle vẫn phản ánh trạng thái server (bật) 24ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > Cài đặt: liên kết Google Calendar > quyền bị thu hồi: toggle tắt kèm lời nhắc liên kết lại 14ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > nhắc nhở theo từng Todo > form tạo có ô Nhắc nhở với 7 lựa chọn tiếng Việt, mặc định Tắt 19ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > nhắc nhở theo từng Todo > màn chi tiết hiển thị nhắc nhở đang lưu và chỉ gửi khi người dùng đổi 34ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > nhắc nhở theo từng Todo > giá trị nhắc nhở ngoài danh sách vẫn hiển thị, không bị đổi âm thầm 16ms
+ ✓ tests/todo-workspace.test.tsx > TodoWorkspace > lọc note theo thanh tìm kiếm trên top header và bộ lọc sidebar 19ms
+
+ Test Files  2 passed (2)
+      Tests  29 passed (29)
+   Start at  16:28:56
+   Duration  1.41s (tests 48%, environment 42%, import 8%, transform 2%)
+
+exit=0

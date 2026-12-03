@@ -1,0 +1,45 @@
+== git diff --stat 25a4c15
+ .gitignore                    |  84 ++++++++---------
+ README.md                     |  34 ++++++-
+ app/actions.ts                | 145 ++++++++++++++++++++++++++++-
+ app/page.tsx                  |   5 +-
+ app/todo-detail-modal.tsx     | 108 ++++++++++++++++++---
+ app/todo-form.tsx             |  55 ++++++++++-
+ app/todo-item.tsx             | 119 +++++++++++++++++-------
+ app/todo-tabs.tsx             |  25 +++--
+ app/todo-workspace.tsx        | 194 ++++++++++++++++++++++++++++++++++----
+ lib/todo-views.ts             | 212 +++++++++++++++++++++++++++++++++++++++++-
+ lib/todos.ts                  |  96 +++++++++++++++++++
+ tests/todo-mutations.test.ts  |   7 +-
+ tests/todo-workspace.test.tsx |  15 +--
+ 13 files changed, 956 insertions(+), 143 deletions(-)
+== gitignore: so dong bat dau bang '# #' (ban moi) / '#' (goc)
+10
+23
+== gitignore hien tai, dong quy tac khong con la comment
+9
+== skip/only/xit
+exit=1
+== diff tests cu
+-  ])("is_done=%s: gọi update đúng một lần với đúng giá trị", async (raw, expected) => {
++  ])("is_done=%s: gọi update đúng một lần với đúng giá trị (ghi cả status, BR-07)", async (raw, expected) => {
+-    expect(h.update).toHaveBeenCalledWith({ is_done: expected });
++    expect(h.update).toHaveBeenCalledWith({
++      is_done: expected,
++      status: expected ? "completed" : "todo",
++    });
++  setTodoStatus: vi.fn(async () => ({ ok: true })),
+-    const doneTab = within(tablist).getByRole("tab", { name: /Đã xong/i });
++    const doneTab = within(tablist).getByRole("tab", { name: /Hoàn thành/i });
+-      within(dialog).getByLabelText("Ngày giờ hẹn (tuỳ chọn)"),
++      within(dialog).getByLabelText("Hạn (tuỳ chọn)"),
+-    expect(within(detailDialog).getByText("Ngày giờ hẹn")).toBeInTheDocument();
++    expect(within(detailDialog).getByText("Hạn")).toBeInTheDocument();
+-      within(detailDialog).getByLabelText("Đặt / đổi ngày giờ hẹn"),
++      within(detailDialog).getByLabelText("Hạn (tuỳ chọn)"),
+-    const sidebar = screen.getByLabelText("Thanh điều hướng bên trái");
+-    fireEvent.click(within(sidebar).getByRole("button", { name: "Đang làm" }));
++    // TASK-004: sidebar không còn "Đang làm"; lọc trạng thái nằm ở thanh công cụ.
++    fireEvent.change(screen.getByLabelText("Trạng thái"), {
++      target: { value: "todo" },
++    });
